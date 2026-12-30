@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="image/base/logo1.svg" type="image/png">
+  <link rel="icon" href="image/base/logo1.svg" type="image/svg+xml">
   <title>News | Zhou Group</title>
   
   <style>
@@ -70,7 +70,7 @@
     main.news-page .news-item {
       position: relative;
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 110px minmax(0, 1fr);
       gap: 18px;
       padding: 18px 18px;
       margin-bottom: 8px;
@@ -126,6 +126,7 @@
     }
 
     main.news-page .news-text {
+      overflow-wrap: anywhere;
       display: block; /* 保证容器撑满，方便底部标签换行 */
       color: var(--text);
       font-size: 16px;
@@ -189,7 +190,10 @@
       border-bottom: 1px solid rgba(146, 7, 28, 0.3);
       transition: all 0.3s ease;
     }
-    main.news-page .newsbox a:not(.news-tag):hover { 
+    main.news-page .newsbox a[href^="articles/"]:not(.news-tag) {
+      color: inherit;
+    }
+    main.news-page .newsbox a:not(.news-tag):hover {
       color: var(--primary-hover);
       border-bottom-color: var(--primary-hover);
     } 
@@ -200,8 +204,16 @@
     @media (max-width: 900px) {
       main.news-page .newsbox { padding: 30px 20px; }
       main.news-page .news-list { margin-left: 5px; padding-left: 20px; }
-      main.news-page .news-item { grid-template-columns: 1fr; gap: 8px; padding: 16px; }
+      main.news-page .news-item { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 8px; }
       main.news-page .news-item::before { left: -27px; top: 22px; }
+    }
+    @media (max-width: 480px) {
+      main.news-page { width: calc(100% - 24px); }
+      main.news-page .newsbox { padding: 18px 14px; }
+      main.news-page .page-title { font-size: 28px; }
+      main.news-page .year-title { font-size: 24px; margin: 20px 0 12px; }
+      main.news-page .news-item { padding-inline: 0; }
+      main.news-page .news-tag { max-width: 100%; padding: 6px 10px; }
     }
   </style>
 </head>
@@ -211,7 +223,7 @@
     <div class="top-accent" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Primary">
       <a class="logo logo--left" href="index.html">
-        <img src="image/base/logo3a.svg"  alt="EIT">
+        <img src="image/base/logo3a.svg"  alt="Zhou Group">
       </a>
       <ul class="nav-list">
         <li class="nav-item"><a href="index.html">Home</a></li>
@@ -223,7 +235,7 @@
         <li class="nav-item"><a href="openings.html">Openings</a></li>
       </ul>
       <a class="logo logo--right" href="https://www.eitech.edu.cn/"> 
-        <img src="image/base/logo3.png"  alt="Zhou Lab"> 
+        <img src="image/base/logo3.png"  alt="Eastern Institute of Technology, Ningbo">
       </a>
     </nav>
   </header>
@@ -244,7 +256,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-10-19">2026.10.19</time>
               <div class="news-text">
-                Our Perspective titled "Beyond conventional multiferroics: crystal-symmetry-engineered magnetoelectric coupling in multiferroic altermagnets" has been published online in <em>National Science Review</em>. It explores how crystal-symmetry engineering enables electrical control of spin splitting in multiferroic altermagnets. Congratulations!
+                Our Perspective titled "Beyond conventional multiferroics: crystal-symmetry-engineered magnetoelectric coupling in multiferroic altermagnets" has been published online in <a href="https://doi.org/10.1093/nsr/nwag655" target="_blank" rel="noopener"><em>National Science Review</em></a>. It explores how crystal-symmetry engineering enables electrical control of spin splitting in multiferroic altermagnets. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://doi.org/10.1093/nsr/nwag655" class="news-tag"> NSR<span class="arrow">↗</span></a>
                 </div>
@@ -254,7 +266,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-10-05">2026.10.05</time>
               <div class="news-text">
-                Our collaborative work titled "Carrier-driven bipolar magnetic semiconductor behavior and half-metallicity with large anomalous Hall effect in antiferromagnetic monolayer CuPdBr3" has been published in <em>Physical Review Materials</em>. This study identifies carrier doping as a route to tunable magnetism and spin-polarized transport in a two-dimensional semiconductor. Congratulations!
+                Our collaborative work titled "<a href="articles/Li2026CarrierDrivenMagnetism.pdf" target="_blank" rel="noopener">Carrier-driven bipolar magnetic semiconductor behavior and half-metallicity with large anomalous Hall effect in antiferromagnetic monolayer CuPdBr3</a>" has been published in <a href="https://doi.org/10.1103/f1dy-6nwp" target="_blank" rel="noopener"><em>Physical Review Materials</em></a>. This study identifies carrier doping as a route to tunable magnetism and spin-polarized transport in a two-dimensional semiconductor. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://journals.aps.org/prmaterials/abstract/10.1103/f1dy-6nwp" class="news-tag"> PR Materials<span class="arrow">↗</span></a>
                   <a href="articles/Li2026CarrierDrivenMagnetism.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -265,7 +277,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-09-21">2026.09.21</time>
               <div class="news-text">
-                Our preprint titled "Ferroelectric switching of odd-parity magnon spin splitting" is now available on arXiv. The work reports room-temperature electrical switching of odd-parity magnon spin splitting in multiferroic BiFeO3. Congratulations!
+                Our preprint titled "<a href="articles/Liang2026MagnonSpinSplitting.pdf" target="_blank" rel="noopener">Ferroelectric switching of odd-parity magnon spin splitting</a>" is now available on <a href="https://arxiv.org/abs/2609.24182" target="_blank" rel="noopener">arXiv</a>. The work reports room-temperature electrical switching of odd-parity magnon spin splitting in multiferroic BiFeO3. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://arxiv.org/abs/2609.24182" class="news-tag"> arXiv<span class="arrow">↗</span></a>
                   <a href="articles/Liang2026MagnonSpinSplitting.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -276,7 +288,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-08-19">2026.08.19</time>
               <div class="news-text">
-                Our preprint titled "Large Field-Free Superconducting Diode Effect with Nonmonotonic Polarity Reversals in NbSe2/CrBr3 Heterostructures" is now available on arXiv. This study reports a programmable field-free superconducting diode effect with an efficiency of up to 35.7%. Congratulations!
+                Our preprint titled "<a href="articles/Sun2026SuperconductingDiode.pdf" target="_blank" rel="noopener">Large Field-Free Superconducting Diode Effect with Nonmonotonic Polarity Reversals in NbSe2/CrBr3 Heterostructures</a>" is now available on <a href="https://arxiv.org/abs/2608.19099" target="_blank" rel="noopener">arXiv</a>. This study reports a programmable field-free superconducting diode effect with an efficiency of up to 35.7%. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://arxiv.org/abs/2608.19099" class="news-tag"> arXiv<span class="arrow">↗</span></a>
                   <a href="articles/Sun2026SuperconductingDiode.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -305,7 +317,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-07-04">2026.07.04</time>
               <div class="news-text">
-                Our preprint titled "Surface Functionalization Enables Two-Dimensional Altermagnetism and Giant Tunnel Magnetoresistance" is now available on arXiv. It proposes surface functionalization as a route to two-dimensional altermagnetism and giant tunnel magnetoresistance. Congratulations!
+                Our preprint titled "<a href="articles/Cui2026SurfaceAltermagnetism.pdf" target="_blank" rel="noopener">Surface Functionalization Enables Two-Dimensional Altermagnetism and Giant Tunnel Magnetoresistance</a>" is now available on <a href="https://arxiv.org/abs/2607.03908" target="_blank" rel="noopener">arXiv</a>. It proposes surface functionalization as a route to two-dimensional altermagnetism and giant tunnel magnetoresistance. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://arxiv.org/abs/2607.03908" class="news-tag"> arXiv<span class="arrow">↗</span></a>
                   <a href="articles/Cui2026SurfaceAltermagnetism.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -325,7 +337,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-06-18">2026.06.18</time>
               <span class="news-text">
-                Our work titled "Non-Hermitian higher-order topological insulators enabled by altermagnet engineering" has been published in <em>Physical Review B</em>. This work establishes altermagnets as a versatile platform for engineering and controlling non-Hermitian higher-order topological phases. Congratulations!
+                Our work titled "<a href="articles/Ji2026NonHermitianTopology.pdf" target="_blank" rel="noopener">Non-Hermitian higher-order topological insulators enabled by altermagnet engineering</a>" has been published in <a href="https://doi.org/10.1103/xbzb-jgk9" target="_blank" rel="noopener"><em>Physical Review B</em></a>. This work establishes altermagnets as a versatile platform for engineering and controlling non-Hermitian higher-order topological phases. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://journals.aps.org/prb/abstract/10.1103/xbzb-jgk9" class="news-tag"> PRB<span class="arrow">↗</span></a>
                   <a href="articles/Ji2026NonHermitianTopology.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -337,7 +349,7 @@
               <time class="date" datetime="2026-06-12">2026.06.12</time>
               <span class="news-text">
                Prof. JianTian Ye visited our group and delivered an insightful invited talk titled "Quantum Oscillations and Finite-momentum Superconductivity in Layered Metal Chalcogenides". 
-              We greatly appreciate his wonderful sharing!
+              We thank him for the insightful discussion!
                 <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/NnEd-IB4yQZT7RkTyQH1iA" class="news-tag"> EIT News<span class="arrow">↗</span></a>
                 </div>
@@ -348,7 +360,7 @@
               <time class="date" datetime="2026-06-02">2026.06.02</time>
               <span class="news-text">
                Prof. Dongdong Lin visited our group and delivered an insightful invited talk titled "Precise Control of Microdroplets: From Topological Wetting to Programmable Liquid Crystals". 
-              We greatly appreciate his wonderful sharing!
+              We thank him for the insightful discussion!
                 <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/42DYFNtOYQBbkN2LFW9nYw" class="news-tag"> EIT News<span class="arrow">↗</span></a>
                 </div>
@@ -359,7 +371,7 @@
               <time class="date" datetime="2026-05-26">2026.05.26</time>
               <span class="news-text">
                Prof. Xiaobing Chen visited our group and delivered an insightful invited talk. 
-              We greatly appreciate his wonderful sharing!
+              We thank him for the insightful discussion!
                 <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/CKaWTwbJJDSIQtRQbmI46Q" class="news-tag"> EIT News<span class="arrow">↗</span></a>
                 </div>
@@ -379,7 +391,7 @@
               <time class="date" datetime="2026-05-18">2026.05.18</time>
               <span class="news-text">
                Prof. Wei Li visited our group and delivered an insightful invited talk. 
-              We greatly appreciate his wonderful sharing!
+              We thank him for the insightful discussion!
                 <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/FVmMmkwbKKWMaSd6HgwjwA" class="news-tag"> EIT News<span class="arrow">↗</span></a>
                 </div>
@@ -390,7 +402,7 @@
               <time class="date" datetime="2026-05-05">2026.05.05</time>
               <span class="news-text">
                Prof. Wei Chen visited our group and delivered an insightful invited talk titled "Transport Signatures of Altermagnets". 
-              We greatly appreciate he wonderful sharing!
+              We thank him for the insightful discussion!
                 <div class="news-tag-container">
                  <a href="https://mp.weixin.qq.com/s/JP-a5xZVCS_BsTDWO3MSbQ" class="news-tag"> EIT News<span class="arrow">↗</span></a>
                 </div>
@@ -400,7 +412,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-05-05">2026.05.05</time>
               <span class="news-text">
-                Our work titled "Altermagnetic Proximity Effect" has been officially published in Physical Review Letters. We are incredibly proud that it was selected as an "Editors’ Suggestion" and highlighted in "Featured in Physics". Huge congratulations to the team!
+                Our work titled "<a href="articles/Zhu2026AltermagneticProximity.pdf" target="_blank" rel="noopener">Altermagnetic Proximity Effect</a>" has been officially published in <a href="https://journals.aps.org/prl/abstract/10.1103/kqy8-myz1" target="_blank" rel="noopener"><em>Physical Review Letters</em></a>. We are incredibly proud that it was selected as an "Editors’ Suggestion" and highlighted in "Featured in Physics". Huge congratulations to the team!
                 <div class="news-tag-container">
                   <a href="https://journals.aps.org/prl/abstract/10.1103/kqy8-myz1" class="news-tag"> PRL<span class="arrow">↗</span></a>
                   <a href="https://physics.aps.org/articles/v19/s64" class="news-tag"> Featured in Physics<span class="arrow">↗</span></a>
@@ -448,7 +460,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-04-15">2026.04.15</time>
               <span class="news-text">
-                Our work titled "Symmetry-Driven Unconventional Magnetoelectric Coupling in Perovskite Altermagnets: From Bulk to the Two-Dimensional Limit" has been published in <em>Advanced Science</em>. This work reveals how crystal symmetry governs unconventional magnetoelectric coupling in perovskite altermagnets from bulk crystals to the two-dimensional limit, opening new opportunities for electrically controlled spintronic and multiferroic devices. Congratulations!
+                Our work titled "<a href="articles/Cui2026SymmetryDriven.pdf" target="_blank" rel="noopener">Symmetry-Driven Unconventional Magnetoelectric Coupling in Perovskite Altermagnets: From Bulk to the Two-Dimensional Limit</a>" has been published in <a href="https://doi.org/10.1002/advs.202600004" target="_blank" rel="noopener"><em>Advanced Science</em></a>. This work reveals how crystal symmetry governs unconventional magnetoelectric coupling in perovskite altermagnets from bulk crystals to the two-dimensional limit, opening new opportunities for electrically controlled spintronic and multiferroic devices. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://doi.org/10.1002/advs.202600004" class="news-tag"> Article<span class="arrow">↗</span></a>
                   <a href="articles/Cui2026SymmetryDriven.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -459,7 +471,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-04-12">2026.04.12</time>
               <span class="news-text">
-                Prof. Tong Zhou Delivers Invited Talk titled "Towards Topological Quantum Computingin Semiconductor Planar Josephson Junctions"at QCDAC 2026. 
+                Prof. Tong Zhou delivered an invited talk titled "Towards Topological Quantum Computing in Semiconductor Planar Josephson Junctions" at QCDAC 2026.
                 <div class="news-tag-container">
                 </div>
               </span>
@@ -489,7 +501,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-03-23">2026.03.23</time>
               <span class="news-text">
-                Richang Huang delivered an oral presentation titled “Towards Scalable Majorana Brading in Planar Josephson Junctions with Reduced Magnetic-Field Constraints” at the APS Global Physics Summit 2026, Hong Kong, China.                <div class="news-tag-container">
+                Richang Huang delivered an oral presentation titled “Towards Scalable Majorana Braiding in Planar Josephson Junctions with Reduced Magnetic-Field Constraints” at the APS Global Physics Summit 2026, Hong Kong, China.                <div class="news-tag-container">
                   <!-- <a href="https://mp.weixin.qq.com/s/LOvJCYWaFxyQZk3HhAPaMQ" class="news-tag"> SJTU News <span class="arrow">↗</span></a> -->
                 </div>
               </span>
@@ -499,7 +511,7 @@
               <time class="date" datetime="2026-03-12">2026.03.12</time>
               <span class="news-text">
               Prof. Yee Sin Ang visited our group and delivered an insightful invited talk titled "Computational design of 2D semiconductor devices for next-generation computing". 
-              We greatly appreciate his profound insights and wonderful sharing!
+              We thank him for sharing his insights!
               <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/Padu9HYbt9aCk3RCoGy02Q" class="news-tag">EIT News <span class="arrow">↗</span></a>
                 </div>
@@ -509,7 +521,7 @@
               <time class="date" datetime="2026-03-12">2026.03.12</time>
               <span class="news-text">
               Prof. Rui Peng visited our group and delivered an inspiring invited talk titled "From layer-spintronics to ferroelastic altermagnetism: new frontiers in spin manipulation". 
-              We greatly appreciate her wonderful sharing!
+              We thank her for the insightful discussion!
               <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/WBOhCtbxA6C3UlCCDpbcAA" class="news-tag">EIT News <span class="arrow">↗</span></a>
                 </div>
@@ -518,9 +530,9 @@
             <li class="news-item">
               <time class="date" datetime="2026-03-09">2026.03.09</time>
               <span class="news-text">
-                Our work titled "altermagnetic proximity effect" has been accepted for publication in  <em>Physical Review Letters</em>. Congrats!
+                Our work titled "<a href="articles/Zhu2026AltermagneticProximity.pdf" target="_blank" rel="noopener">Altermagnetic Proximity Effect</a>" has been accepted for publication in <a href="https://journals.aps.org/prl/abstract/10.1103/kqy8-myz1" target="_blank" rel="noopener"><em>Physical Review Letters</em></a>. Congrats!
               <div class="news-tag-container">
-                  <a href=" https://journals.aps.org/prl/accepted/10.1103/kqy8-myz1 " class="news-tag">Read Article <span class="arrow">↗</span></a>
+                  <a href="https://journals.aps.org/prl/abstract/10.1103/kqy8-myz1" class="news-tag">Read Article <span class="arrow">↗</span></a>
                 </div>
               </span>
             </li>
@@ -538,7 +550,7 @@
             <li class="news-item">
               <time class="date" datetime="2026-03-05">2026.03.05</time>
               <div class="news-text">
-                Our collaborative work with Prof. Xiong Yao's group, titled "Interface-Enhanced Superconductivity in Ultrathin TiN Proximitized by Topological Insulators", has been published in <em>ACS Nano</em>. Congratulations!
+                Our collaborative work with Prof. Xiong Yao's group, titled "<a href="articles/Xie2026InterfaceSuperconductivity.pdf" target="_blank" rel="noopener">Interface-Enhanced Superconductivity in Ultrathin TiN Proximitized by Topological Insulators</a>", has been published in <a href="https://pubs.acs.org/doi/abs/10.1021/acsnano.5c20630" target="_blank" rel="noopener"><em>ACS Nano</em></a>. Congratulations!
                 <div class="news-tag-container">
                   <a href="https://pubs.acs.org/doi/10.1021/acsnano.5c20630" class="news-tag"> ACS Nano<span class="arrow">↗</span></a>
                   <a href="articles/Xie2026InterfaceSuperconductivity.pdf" class="news-tag"> PDF<span class="arrow">↗</span></a>
@@ -549,7 +561,7 @@
              <li class="news-item">
               <time class="date" datetime="2026-02-27">2026.02.27</time>
               <span class="news-text">
-              Our work titled "Antiferroelectric altermagnets: Antiferroelectricity alters magnets" has been selected as to <em>Physical Review Letters collection of the year 2025</em>. Congrats!
+              Our work titled "<a href="articles/Duan2025AntiferroelectricAltermagnets.pdf" target="_blank" rel="noopener">Antiferroelectric altermagnets: Antiferroelectricity alters magnets</a>" was selected for the 2025 <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.106801" target="_blank" rel="noopener"><em>Physical Review Letters</em></a> collection. Congrats!
               <div class="news-tag-container">
                   <a href="https://mp.weixin.qq.com/s/Y3VjJfYWXUWjExHqED-0fw" class="news-tag">EIT News <span class="arrow">↗</span></a>
                   <a href="https://promo.aps.org/prl2025?_gl=1*1oq1rxl*_gcl_au*NzE3ODEwNjAwLjE3NzIwODEwMTM.*_ga*MTcyNzA3Njc1Ny4xNzUwOTM5NTQ5*_ga_ZS5V2B2DR1*czE3NzI0Mjg5OTIkbzEyJGcxJHQxNzcyNDI5MDMyJGoyMCRsMCRoMTQwNjk1NTI1OQ.." class="news-tag">PRL Collection 2025 <span class="arrow">↗</span></a>
@@ -582,21 +594,21 @@
               <time class="date" datetime="2025-12-18">2025.12.18</time>
               <span class="news-text">
                 Our collaborative work with Prof. Cheng Zhang’s group and Prof. Lin Miao’s group, titled
-                “Defect Engineering for Stabilizing Magnetic and Topological Properties in Mn(Bi₁₋ₓSbₓ)₂Te₄,”
-                was published in <em>Nature Communications</em>. Congrats!
+                “<a href="articles/Chen2026DefectEngineering.pdf" target="_blank" rel="noopener">Defect Engineering for Stabilizing Magnetic and Topological Properties in Mn(Bi₁₋ₓSbₓ)₂Te₄</a>,”
+                was published in <a href="https://doi.org/10.1038/s41467-025-67774-6" target="_blank" rel="noopener"><em>Nature Communications</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
               <time class="date" datetime="2025-12-16">2025.12.16</time>
               <span class="news-text">
                 Our collaborative work with Prof. Yee Sin Ang’s group and Prof. Junwei Liu’s group, titled
-                “Ferroelastic altermagnetism”, was published in <em>npj Quantum Materials</em>. Congrats!
+                “<a href="articles/Peng2026FerroelasticAltermagnetism.pdf" target="_blank" rel="noopener">Ferroelastic altermagnetism</a>”, was published in <a href="https://doi.org/10.1038/s41535-025-00835-7" target="_blank" rel="noopener"><em>npj Quantum Materials</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
               <time class="date" datetime="2025-12-02">2025.12.02</time>
               <span class="news-text">
-                Dr. Xianzhang Cheng and Dr. Jiayong Zhang have successfully completed their postdoctoral research. We wish them all the best in their future endeavors!
+                Dr. Xianzhang Chen and Dr. Jiayong Zhang have successfully completed their postdoctoral research. We wish them all the best in their future endeavors!
               </span>
             </li>
             <li class="news-item">
@@ -609,8 +621,8 @@
             <li class="news-item">
               <time class="date" datetime="2025-10-31">2025.10.31</time>
               <span class="news-text">
-                Our work titled “One-Dimensional Hydrogen Chains in Li-Hf-H System: A Pathway to High Superconductivity Under High Pressure”
-                was published in <em>Advanced Science</em>. Congrats!
+                Our work titled “<a href="articles/Yang2026HydrogenChains.pdf" target="_blank" rel="noopener">One-Dimensional Hydrogen Chains in Li-Hf-H System: A Pathway to High Superconductivity Under High Pressure</a>”
+                was published in <a href="https://doi.org/10.1002/advs.202514126" target="_blank" rel="noopener"><em>Advanced Science</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
@@ -637,9 +649,9 @@
             <li class="news-item">
               <time class="date" datetime="2025-08-13">2025.08.13</time>
               <span class="news-text">
-                Our work titled “Emergent Multiferroic Altermagnets and Spin Control via Noncollinear Molecular Polarization”
-                has been published in <em>SCIENCE CHINA Physics, Mechanics &amp; Astronomy</em>.
-                It was featured on the cover, selected for the Editor’s Focus, and received Two Research Highlight News respectively
+                Our work titled “<a href="articles/Zhu2025MultiferroicAltermagnets.pdf" target="_blank" rel="noopener">Emergent Multiferroic Altermagnets and Spin Control via Noncollinear Molecular Polarization</a>”
+                has been published in <a href="https://link.springer.com/article/10.1007/s11433-025-2778-3" target="_blank" rel="noopener"><em>SCIENCE CHINA Physics, Mechanics &amp; Astronomy</em></a>.
+                It was featured on the cover, selected for the Editor’s Focus, and discussed in two research highlights
                 by Prof. Xincheng Xie and Prof. E. Tsymbal.
               </span>
             </li>
@@ -659,21 +671,21 @@
               </span>
             </li>
             <li class="news-item">
-              <time class="date" datetime="2025-05-24">2025.05-24</time>
+              <time class="date" datetime="2025-05-24">2025.05.24</time>
               <span class="news-text">
-                Our work about Two-dimensional Ferroelectric Altermagnets has been published in <em>Nano Letters</em>. Congrats!
+                Our work on two-dimensional ferroelectric altermagnets has been published in <a href="https://doi.org/10.1021/acs.nanolett.5c02121" target="_blank" rel="noopener"><em>Nano Letters</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
               <time class="date" datetime="2025-05-12">2025.05.12</time>
               <span class="news-text">
-                Our work about Electrically switchable quantum anomalous and spin Hall states has been published in <em>Phys. Rev. B</em>. Congrats!
+                Our work on electrically switchable quantum anomalous and spin Hall states has been published in <a href="https://doi.org/10.1103/PhysRevB.111.235414" target="_blank" rel="noopener"><em>Phys. Rev. B</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
               <time class="date" datetime="2025-03-24">2025.03.24</time>
               <span class="news-text">
-                Our work about Ferroelectric control of valleytronic has been published in <em>Applied Physics Letters</em>. Congrats!
+                Our work on ferroelectric control of valleytronic nonvolatile storage has been published in <a href="https://pubs.aip.org/aip/apl/article-abstract/126/12/122902/3340392/Ferroelectric-control-of-valleytronic-nonvolatile?redirectedFrom=fulltext" target="_blank" rel="noopener"><em>Applied Physics Letters</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
@@ -685,15 +697,15 @@
             <li class="news-item">
               <time class="date" datetime="2025-02-04">2025.02.04</time>
               <span class="news-text">
-                Our work titled "Antiferroelectric Altermagnets: Antiferroelectricity Alters Magnets" has been officially published in <em>Phys. Rev. Lett.</em>. 
+                Our work titled "<a href="articles/Duan2025AntiferroelectricAltermagnets.pdf" target="_blank" rel="noopener">Antiferroelectric Altermagnets: Antiferroelectricity Alters Magnets</a>" has been officially published in <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.106801" target="_blank" rel="noopener"><em>Phys. Rev. Lett.</em></a>.
                 We are incredibly proud that it was selected as an "Editors’ Suggestion" and highlighted in "Featured in Physics". 
                 Huge congratulations to the team!
                 <!-- Our work about Antiferroelectric Altermagnets has been published in <em>Phys. Rev. Lett.</em> -->
                 <!-- and selected as “Editors’ Suggestion” and “Featured in Physics”. Congrats! -->
                 <div class="news-tag-container">
-                  <a href=" https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.106801 " class="news-tag">Article<span class="arrow">↗</span></a>
-                  <a href=" https://mp.weixin.qq.com/s/4hhG7wfohL-peYAeu3_4uQ " class="news-tag">EIT News: 轻轻一电，磁性大变 <span class="arrow">↗</span></a>
-                  <a href=" https://mp.weixin.qq.com/s/dJlGOfz6t2TLK6TMeODp3Q " class="news-tag">EIT News: 当90后博士生遇上90后博导 <span class="arrow">↗</span></a>
+                  <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.106801" class="news-tag">Article<span class="arrow">↗</span></a>
+                  <a href="https://mp.weixin.qq.com/s/4hhG7wfohL-peYAeu3_4uQ" class="news-tag">EIT News: 轻轻一电，磁性大变 <span class="arrow">↗</span></a>
+                  <a href="https://mp.weixin.qq.com/s/dJlGOfz6t2TLK6TMeODp3Q" class="news-tag">EIT News: 当90后博士生遇上90后博导 <span class="arrow">↗</span></a>
                 </div>
               </span>
             </li>
@@ -716,11 +728,11 @@
             <li class="news-item">
               <time class="date" datetime="2024-10-16">2024.10.16</time>
               <span class="news-text">
-                Our work about the non-Dirac quantum anomalous Hall effect has been published in <em>Phys. Rev. B</em>. Congrats!
+                Our work on the non-Dirac quantum anomalous Hall effect has been published in <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.110.155423" target="_blank" rel="noopener"><em>Phys. Rev. B</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
-              <time class="date" datetime="2024-08-23">2024.08-23</time>
+              <time class="date" datetime="2024-08-23">2024.08.23</time>
               <span class="news-text">
                 Prof. Tong Zhou was awarded the NSFC General Project Fund. Congrats!
               </span>
@@ -728,7 +740,7 @@
             <li class="news-item">
               <time class="date" datetime="2024-08-19">2024.08.19</time>
               <span class="news-text">
-                Our work about the existence of Xe3CO2 compound under high pressure has been published in <em>Phys. Rev. B</em>. Congrats!
+                Our work on the potential existence of Xe3CO2 compounds under high pressure has been published in <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.110.054108" target="_blank" rel="noopener"><em>Phys. Rev. B</em></a>. Congrats!
               </span>
             </li>
             <li class="news-item">
@@ -765,7 +777,7 @@
             <li class="news-item">
               <time class="date" datetime="2024-02-21">2024.02.21</time>
               <span class="news-text">
-                Ms. Sihui Wu from SUST visited our group for PhD internship! Welcome!
+                Ms. Sihui Wu from SUST visited our group for a PhD internship! Welcome!
               </span>
             </li>
             <li class="news-item">
@@ -787,7 +799,7 @@
             <li class="news-item">
               <time class="date" datetime="2023-12-13">2023.12.13</time>
               <span class="news-text">
-                Dr. Jiayong Zhang and Dr. Xianzhang Chen passed their Postdoctoral thesis proposal defense! Congrats!
+                Dr. Jiayong Zhang and Dr. Xianzhang Chen successfully defended their postdoctoral research proposals! Congrats!
               </span>
             </li>
             <li class="news-item">
@@ -849,7 +861,7 @@
       <div class="bottomsite">
         <div class="bottoms1"><a href="index.html">Home</a><br><a href="news.html">News</a><br><a href="research.html">Research</a></div>
         <div class="bottoms2"><a href="publications.html">Publications</a><br><a href="people.html">People</a><br><a href="photos.html">Photos</a></div>
-        <div class="bottoms3"><a href="openings.html">Openings</a><br><a href="contact-us.html">Contact Us</a></div>
+        <div class="bottoms3"><a href="openings.html">Openings</a><br><a href="mailto:tzhou@eitech.edu.cn">Contact Us</a></div>
       </div>
 
       <div class="shengming">

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Prof. Tong Zhou's Research Group</title>
   <link rel="stylesheet" href="css/style.css">
-   <link rel="icon" href="image/base/logo1.svg" type="image/png">
+   <link rel="icon" href="image/base/logo1.svg" type="image/svg+xml">
 
   <style>
     /* =========================
@@ -110,6 +110,8 @@
       text-decoration: none;
       font-weight: bold;
     }
+    .rp-related a[href^="articles/"] { color: var(--text); }
+    .rp-related a[href^="https://"] { font-style: italic; }
     .rp-related a:hover {
       text-decoration: underline;
     }
@@ -125,9 +127,14 @@
     @media (max-width: 900px) {
       .research-page .rp-wrap { padding: 30px 20px; }
       .topic-row { gap: 30px; margin-bottom: 40px; }
-      /* 手机端强制全部变回图片在上、文字在下的自然堆叠 */
       .topic-row, .topic-row.reverse { flex-direction: column; }
+      .topic-text, .topic-image { min-width: 0; width: 100%; overflow-wrap: anywhere; }
       .topic-text h3 { font-size: 20px; }
+    }
+    @media (max-width: 480px) {
+      main.research-page { padding: 16px 12px 32px; }
+      .research-page .rp-wrap { padding: 20px 14px; }
+      .research-page h2 { font-size: 24px; margin-bottom: 24px; }
     }
   </style>
 </head>
@@ -137,7 +144,7 @@
     <div class="top-accent" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Primary">
       <a class="logo logo--left" href="index.html">
-        <img src="image/base/logo3a.svg" alt="logo_left" height="40">
+        <img src="image/base/logo3a.svg" alt="Zhou Group" height="40">
       </a>
 
       <ul class="nav-list">
@@ -151,7 +158,7 @@
       </ul>
 
       <a class="logo logo--right" href="https://www.eitech.edu.cn/">
-        <img src="image/base/logo3.png" height="35" alt="logo-right">
+        <img src="image/base/logo3.png" height="35" alt="Eastern Institute of Technology, Ningbo">
       </a>
     </nav>
   </header>
@@ -168,8 +175,10 @@
             <p>Designing platforms and strategies towards topological quantum computing by demonstrating non-Abelian statistics through Majorana fusion and braiding.</p>
             <p class="rp-related">
               Related Publications:<br>
-              T. Zhou et al., <a href="articles/Zhou2022MajoranaFusion.pdf" target="_blank">Nat. Commun. 13, 1738 (2022)</a><br>
-              T. Zhou et al., <a href="articles/Zhou2020XJunction.pdf" target="_blank">Phys. Rev. Lett. 124, 137001 (2020)</a>
+              T. Zhou et al., <a href="articles/Zhou2022MajoranaFusion.pdf" target="_blank" rel="noopener">Fusion of Majorana Bound States with Mini-Gate Control in Two-Dimensional Systems</a>,
+              <a href="https://www.nature.com/articles/s41467-022-29463-6" target="_blank" rel="noopener">Nat. Commun. 13, 1738 (2022)</a><br>
+              T. Zhou et al., <a href="articles/Zhou2020XJunction.pdf" target="_blank" rel="noopener">Phase Control of Majorana Bound States in a Topological X Junction</a>,
+              <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.137001" target="_blank" rel="noopener">Phys. Rev. Lett. 124, 137001 (2020)</a>
             </p>
           </div>
           <div class="topic-image">
@@ -185,7 +194,8 @@
             <p>Quantum states in topological insulators, semimetals, and superconductors, along with their interactions with external fields, such as forces, heat, light, electricity, magnetism, etc. Quantum transport behavior in the superconductor-semiconductor interface, such as Andreev reflection, Josephson effect, superconducting diode effect, etc.</p>
             <p class="rp-related">
               Related Publications:<br>
-              T. Zhou et al., <a href="articles/Zhou2021KinkStates.pdf" target="_blank">Phys. Rev. Lett. 127, 116402 (2021)</a>
+              T. Zhou et al., <a href="articles/Zhou2021KinkStates.pdf" target="_blank" rel="noopener">Quantum Spin-Valley Hall Kink States: From Concept to Materials Design</a>,
+              <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.127.116402" target="_blank" rel="noopener">Phys. Rev. Lett. 127, 116402 (2021)</a>
             </p>
           </div>
           <div class="topic-image">
@@ -201,8 +211,10 @@
             <p>The intriguing properties of quantum materials, such as novel electronic structure, superconductivity, magnetoelectricity, optics, transport, etc. It also involves the design and prediction of materials with specific functionalities.</p>
             <p class="rp-related">
               Related Publications:<br>
-              G. Xu, T. Zhou*, et al., <a href="articles/Xu2020OpticallyProbing.pdf" target="_blank">Phys. Rev. Lett. 125, 157402 (2020)</a><br>
-              T. Zhou* et al., <a href="articles/Zhou2023MagneticNeighbourhoodNews.pdf" target="_blank">Nat. Mater. 22, 284 (2023)</a>
+              G. Xu, T. Zhou*, et al., <a href="articles/Xu2020OpticallyProbing.pdf" target="_blank" rel="noopener">Optically Probing Tunable Band Topology in Atomic Monolayers</a>,
+              <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.125.157402" target="_blank" rel="noopener">Phys. Rev. Lett. 125, 157402 (2020)</a><br>
+              T. Zhou* et al., <a href="articles/Zhou2023MagneticNeighbourhoodNews.pdf" target="_blank" rel="noopener">Asymmetry in the Magnetic Neighborhood</a>,
+              <a href="https://www.nature.com/articles/s41563-022-01466-0" target="_blank" rel="noopener">Nat. Mater. 22, 284 (2023)</a>
             </p>
           </div>
           <div class="topic-image">
@@ -225,13 +237,13 @@
       <div class="bottomsite">
         <div class="bottoms1"><a href="index.html">Home</a><br><a href="news.html">News</a><br><a href="research.html">Research</a></div>
         <div class="bottoms2"><a href="publications.html">Publications</a><br><a href="people.html">People</a><br><a href="photos.html">Photos</a></div>
-        <div class="bottoms3"><a href="openings.html">Openings</a><br><a href="contact-us.html">Contact Us</a></div>
+        <div class="bottoms3"><a href="openings.html">Openings</a><br><a href="mailto:tzhou@eitech.edu.cn">Contact Us</a></div>
       </div>
 
       <div class="shengming">
         <div class="shengming1">Zhou &nbsp;&nbsp;&nbsp;Group</div>
         <div class="shengming2">
-          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, NingBo;
+          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, Ningbo;
           <br>
           E-mail: tzhou@eitech.edu.cn
         </div>

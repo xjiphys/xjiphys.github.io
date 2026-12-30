@@ -9,6 +9,8 @@ PDF import sources and remaining items: [补录记录](articles/pdf_import_log.m
 Log:
 
 ```
+2026-12-30: standardize publication links across Publications, Home, News and Research. All 73 entries link venues to journal, DOI or arXiv pages (6 corrected); 58 titles link local PDFs and 15 remain plain text. No papers or PDFs removed.
+2026-12-30: improve mobile navigation, People portrait alignment, publication and news wrapping, research layout, photo filters and recruitment navigation. Fix Contact Us, SVG icons, image descriptions, gallery styles and news typos; use Xianzhang Chen and remove one duplicate 2025-12-18 home news item.
 2026-12-08: add long-term visiting PhD student Yanmiao Han to the People page.
 2026-11-15: standardize punctuation between journal names in the recruitment page.
 2026-11-15: synchronize punctuation and wording on the Openings page with the revised recruitment document and standardize the PDF format label.

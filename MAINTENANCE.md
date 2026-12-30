@@ -1,6 +1,6 @@
 # Zhou Group 网站架构与维护说明
 
-整理日期：2026-09-21。代码基线：`main` 分支，提交 `67f7b71`。
+首次整理：2026-09-21，基线 `67f7b71`。2026-12-30 更新论文链接规则、数量与移动端维护说明。
 
 本说明来自本地源码、资源引用和 Git 历史检查。未核实线上页面、GitHub Pages 后台、DNS 或外部链接可用性。以下数量是本次检查的快照，内容更新后应重新统计。
 
@@ -31,13 +31,13 @@ flowchart TD
 
 | 文件/目录 | 职责与维护入口 |
 | --- | --- |
-| `index.html` | 首页：9 张轮播图、研究简介、3 个研究方向、5 项 Highlights、58 条新闻摘要 |
-| `news.html` | 完整新闻时间线，按年份组织；当前 65 条，直接编辑 HTML |
+| `index.html` | 首页：9 张轮播图、研究简介、3 个研究方向、5 项 Highlights、62 条新闻摘要 |
+| `news.html` | 完整新闻时间线，按年份组织；当前 70 条，直接编辑 HTML |
 | `research.html` | 3 个研究主题、相关论文链接、Methods Development 图片 |
 | `publications.html` | 论文样式、`papersRaw` 数据、列表生成、作者高亮、搜索与编号 |
 | `people.html` | Group Leader、Assistant Researcher、Post-doctor、PhD student、Alumni，直接编辑 HTML |
 | `photos.html` | 18 张照片：Academic 10、Social 3、Vigor 5；分类按钮、计数、灯箱 |
-| `openings.html` | 中文招聘内容，6 个锚点章节；右侧目录与邮件申请链接 |
+| `openings.html` | 中文招聘内容，6 个锚点章节；桌面右侧目录，窄屏目录在简介后、正文前 |
 | `css/style.css` | 配色、字体、导航、首页布局、人员卡片、页脚及响应式规则 |
 | `image/base/` | Logo、首页研究方向图等基础图片 |
 | `image/top/` | 首页轮播图片 |
@@ -46,7 +46,7 @@ flowchart TD
 | `image/research/` | 研究主题与方法图片 |
 | `image/news/` | 新闻附图 |
 | `image/photos/` | 相册图片，含分类目录及 `hkaps2026/` 活动目录 |
-| `articles/` | 48 个 PDF 文件及 3 份人工维护记录 |
+| `articles/` | 59 个 PDF 文件及 5 份 Markdown 记录 |
 | `CNAME` | 自定义域名配置 |
 | `README.md` | 项目简介与历史更新日志 |
 
@@ -56,7 +56,7 @@ flowchart TD
 
 `css/style.css` 的 `:root` 定义全站设计变量：酒红主色 `#92071c`、深酒红 `#7a0617`、金色强调色 `#fdb837`、米白背景、字体和圆角。主体通常以 1300px 为最大宽度，导航最大宽度为 1400px。
 
-导航使用 Flex 换行适配窄屏：1100px 以下将 Logo 与菜单分行，600px 以下缩小字号和 Logo。当前没有实际使用的汉堡菜单；`research.html` 的 `.menu-toggle` 脚本因页面没有相应按钮而不执行。
+导航使用 Flex 换行适配窄屏：1100px 及以下将 Logo 与菜单分行，820px 及以下缩小字号和 Logo。当前没有实际使用的汉堡菜单；`research.html` 的 `.menu-toggle` 脚本因页面没有相应按钮而不执行。
 
 导航和页脚分别复制在 7 个 HTML 中，没有共享模板。修改导航项目、联系方式或页脚时要同步检查全部页面；当前页使用 `nav-item--active` 标记。
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ## 4. 论文数据与显示规则
 
-数据入口为 `publications.html` 内的 `const papersRaw = [...]`，不是 `articles/` 中的 Markdown 文件。当前 68 条记录，按去除首尾空白、合并连续空白、忽略大小写后的标题统计，也为 68 条。
+数据入口为 `publications.html` 内的 `const papersRaw = [...]`，不是 `articles/` 中的 Markdown 文件。当前 73 条记录，按去除首尾空白、合并连续空白、忽略大小写后的标题统计，也为 73 条。
 
 | 字段 | 用途 |
 | --- | --- |
@@ -72,7 +72,7 @@ flowchart TD
 | `title` | 论文标题，也是去重依据 |
 | `authors` | 作者字符串，渲染时按名单高亮 |
 | `venue` | 期刊、卷页、年份或预印本信息 |
-| `paperUrl` | 点击期刊信息跳转的目标，通常是文章/DOI 页面；也可按需指定本地 PDF，并将原期刊网页保留在 `links` 中 |
+| `paperUrl` | 期刊名链接正式文章或 DOI 页面；仅有预印本时链接 arXiv 摘要页。不能指向本地 PDF |
 | `pdfUrl` | 点击标题打开的本地 PDF 相对路径；没有此字段时标题为普通文本 |
 | `badges` | Editors' Suggestion 等纯文字标记数组 |
 | `links` | 额外链接数组，每项使用 `label` 和 `href` |
@@ -85,9 +85,9 @@ flowchart TD
 4. `highlightAuthors()` 高亮 PI 与名单中的成员；另一个 `highlightPI()` 函数当前没有被调用。
 5. 搜索采用不区分大小写的连续子串匹配，覆盖标题、作者、期刊、徽章和附加链接标签；年份没有被单独加入搜索文本。搜索会隐藏空年份分组，并对可见条目重新倒序编号。因此序号不是固定论文 ID。
 
-当前 47 条记录有本地 PDF，文件均存在；21 条没有本地 PDF。仓库还有一个未被论文数据引用的 `Yang2025HydrogenChains.pdf`，现行条目引用的是 `Yang2026HydrogenChains.pdf`。README 曾记录二者需人工比较，不能仅因未引用就删除旧文件。
+当前 58 条记录有本地 PDF，文件均存在；15 条没有本地 PDF，见 `articles/unlist.md`。仓库还有一个未被论文数据引用的 `Yang2025HydrogenChains.pdf`，现行条目引用的是 `Yang2026HydrogenChains.pdf`。README 曾记录二者需人工比较，不能仅因未引用就删除旧文件。
 
-新增论文时沿用 `AuthorYearKeyword.pdf` 命名习惯，核对年份、作者顺序、通讯作者符号、题名、期刊、DOI 和 PDF 的对应关系。将预印本更新为正式论文时，同时检查 News、首页新闻和 Highlights 是否需要同步。
+新增论文时沿用 `AuthorYearKeyword.pdf` 命名习惯，核对年份、作者顺序、通讯作者符号、题名、期刊、DOI 和 PDF 的对应关系。补录 PDF 或更新预印本时，同时核对 News、Research、首页新闻和 Highlights 的手写链接。标题只链接本地 PDF，期刊名只链接外部文章页。
 
 ## 5. 日常更新路径
 
@@ -100,7 +100,7 @@ flowchart TD
 
 ### 人员
 
-- 在 `people.html` 正确类别下维护照片及简介，照片放入 `image/people/`。
+- 在 `people.html` 正确类别下维护照片及简介，照片放入 `image/people/`。`.Leaderphoto` 内每人按 `.postdoctor1` 照片、`.postdoctor2` 简介成对排列，窄屏每行一人。
 - 姓名在论文中需要高亮时，维护 `publications.html` 的 `PI_NAMES` / `OTHER_NAMES`。
 - 作者字符串存在全名、缩写和 `Surname, Givenname and ...` 等不同格式，当前高亮不能覆盖所有格式。
 - 当前姓名存在 Chen/Cheng 等跨页面拼写差异；更改人员资料前按本人提供的信息核实。
@@ -111,7 +111,7 @@ flowchart TD
 - `data-cat` 使用 `academic`、`social` 或 `vigor`，与筛选按钮的 `data-filter-link` 一致。
 - 新卡片会自动参与计数、分类和灯箱，无须手改总数。
 - 图片使用 `loading="lazy"`；卡片按 4:3 裁切，灯箱展示同一张图片的完整比例。
-- 当前筛选只隐藏卡片，不隐藏空分类标题。关闭灯箱依赖点击背景或关闭符号，没有 Escape 或焦点管理逻辑。
+- 窄屏筛选栏位于相册上方，筛选时隐藏空分类。关闭灯箱依赖点击背景或关闭符号，没有 Escape 或焦点管理逻辑。
 
 ### 首页与研究方向
 
@@ -132,15 +132,13 @@ flowchart TD
 
 | 问题 | 位置与影响 |
 | --- | --- |
-| 联系页缺失 | 7 个页脚均链接 `contact-us.html`，仓库中没有该文件 |
+| 联系页缺失（已修复，2026-12-30） | 7 个页脚的 Contact Us 均改为 `mailto:tzhou@eitech.edu.cn` |
 | 两处 PRL 链接与显示信息互换（已修复，2026-10-08） | Research 全部 5 篇引用已按显示文字核对 PDF 并改为仓库相对路径；124, 137001 对应 `Zhou2020XJunction.pdf`，125, 157402 对应 `Xu2020OpticallyProbing.pdf` |
-| People 缺少 viewport | `people.html` 的 `<head>` 没有 viewport meta，手机可能按桌面视口缩放；该页面还缺少 `lang` 属性 |
-| 缺失背景图片 | `css/style.css` 的 `.Leaderp1` 引用了不存在的 `image/groupleader.jpg`；People 内实际头像文件仍存在 |
-| CSS 变量自引用 | `photos.html` 中 `--surface: var(--surface)`、`--text: var(--text)`、`--muted: var(--muted)` 构成循环引用，需要改为继承或不同变量名 |
-| HTML 标记与遗留代码 | Photos 有多余 `</article>`，People 有多余 `</a>` 和未显式闭合的容器；修复时需检查浏览器实际 DOM |
-| 无效/重复 CSS | 共享 CSS 的 `padding-top: 1 0px` 无效；`.slider-btn` 有两段重叠声明，后一段覆盖前一段 |
+| People（已修复，2026-12-30） | 补齐 viewport、语言及主内容容器，移除不存在的背景图片引用 |
+| Photos（已修复，2026-12-30） | 删除循环引用的颜色变量及多余的 `</article>` |
+| 无效/重复 CSS（已修复，2026-12-30） | 清理无效的顶部内边距和重复的轮播按钮样式 |
 | JavaScript 依赖 | Publications 的 HTML 容器初始为空，脚本失败或禁用时不会显示论文列表 |
-| 手工统计与记录 | Publications 的引用量与 h-index 是标注 02/2026 的手写数据；`articles/*.md` 是历史人工记录，不会自动随网站更新 |
+| 手工统计与记录 | Publications 的引用量与 h-index 是标注 11/2026 的手写数据；`articles/*.md` 是历史人工记录，不会自动随网站更新 |
 | 仓库杂项 | 9 个 `.DS_Store` 被 Git 跟踪，未发现 `.gitignore` |
 
 `articles/scholar_missing_review.md` 记录了 2026-07-04 的 13 个候选条目，含可能重复项、会议摘要等，不能当作已确认待发表列表批量加入。
@@ -169,4 +167,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 文件换行格式混合：Index、Publications 为 LF；People、Research、Photos、Openings 和共享 CSS 为 CRLF；News 主要为 CRLF，夹有 LF。局部修改时保留现有格式，避免整页无意义 diff。
 
-本次完成的检查：7 页 HTML 资源与锚点扫描、共享 CSS 的资源引用扫描、论文数据解析与数量核对、47 个 PDF 路径存在性检查、4 段有效内联脚本的 Node.js 语法检查。未执行浏览器视觉验收或外链联网验证，因此这些检查不代表线上页面与全部交互均已通过验证。
+2026-12-30 本地检查：7 页资源与锚点、58 个 PDF 路径及文件头、论文搜索与链接、轮播、相册筛选与灯箱、招聘目录跳转。已使用 Chrome 检查桌面和移动布局，未联网验证外部站点。

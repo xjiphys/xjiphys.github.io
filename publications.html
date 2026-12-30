@@ -6,7 +6,7 @@
   <title>Publications | Zhou Group</title>
 
   <link rel="stylesheet" href="css/style.css" />
-   <link rel="icon" href="image/base/logo1.svg" type="image/png">
+   <link rel="icon" href="image/base/logo1.svg" type="image/svg+xml">
 
   <style>
     /* =========================
@@ -108,7 +108,8 @@
     /* 核心升级 1：排版与悬停交互 */
     .pub-page .pub-item{
       display: grid;
-      grid-template-columns: 56px 1fr;
+      grid-template-columns: 56px minmax(0, 1fr);
+      overflow-wrap: anywhere;
       gap: 20px;
       padding: 20px;
       border-radius: 12px;
@@ -252,12 +253,16 @@
     @media (max-width: 1400px){
       .pub-page{ width: min(1300px, 92vw); }
     }
-    @media (max-width: 640px){
-      .pub-page .pub-card{ padding: 20px; }
-      .pub-page .pub-item{ grid-template-columns: 44px 1fr; padding: 15px 10px; gap: 15px;}
-      .pub-page .pub-search{ width: 100%; max-width: 100%; }
+    @media (max-width: 820px){
+      .pub-page .pub-card{ padding: 18px 14px; }
+      .pub-page .pub-item{ grid-template-columns: 32px minmax(0, 1fr); padding: 14px 0; gap: 10px; }
+      .pub-page .pub-item:hover{ transform: none; }
+      .pub-page .pub-title{ font-size: 17px; }
+      .pub-page .pub-search{ width: 100%; max-width: 100%; font-size: 16px; padding: 12px; }
       .pub-page .pub-tools{ width: 100%; }
       .pub-page .pub-top{ align-items: stretch; flex-direction: column; }
+      .pub-page .pub-badges{ gap: 6px; }
+      .pub-page .badge, .pub-page .chip{ max-width: 100%; }
     }
   </style>
 </head>
@@ -267,7 +272,7 @@
     <div class="top-accent" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Primary">
       <a class="logo logo--left" href="index.html">
-        <img src="image/base/logo3a.svg" height="40" alt="EIT" />
+        <img src="image/base/logo3a.svg" height="40" alt="Zhou Group" />
       </a>
       <ul class="nav-list">
         <li class="nav-item"><a href="index.html">Home</a></li>
@@ -279,7 +284,7 @@
         <li class="nav-item"><a href="openings.html">Openings</a></li>
       </ul>
       <a class="logo logo--right" href="https://www.eitech.edu.cn/">
-        <img src="image/base/logo3.png" height="40" alt="Zhou Lab" />
+        <img src="image/base/logo3.png" height="40" alt="Eastern Institute of Technology, Ningbo" />
       </a>
     </nav>
   </header>
@@ -319,14 +324,14 @@
         </div>
         <div class="bottoms3">
           <a href="openings.html">Openings</a><br>
-          <a href="contact-us.html">Contact Us</a>
+          <a href="mailto:tzhou@eitech.edu.cn">Contact Us</a>
         </div>
       </div>
 
       <div class="shengming">
         <div class="shengming1">Zhou &nbsp;&nbsp;&nbsp;Group</div>
         <div class="shengming2">
-          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, NingBo;<br>
+          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, Ningbo;<br>
           E-mail: tzhou@eitech.edu.cn
         </div>
         <div class="shengming3">©Zhou Group. All Rights Reserved</div>
@@ -397,7 +402,7 @@
             "venue": "Phys. Rev. Lett. 136, 186702 (2026)",
             "badges": [
                   "Editors' Suggestion",
-                  " Featured in Physics"
+                  "Featured in Physics"
             ],
             "paperUrl": "https://journals.aps.org/prl/abstract/10.1103/kqy8-myz1",
             "links": [],
@@ -427,7 +432,7 @@
             "year": 2026,
             "title": "Valleytronics in 2D Materials Roadmap",
             "authors": "Kyle L Seyler*, Giancarlo Soavi*, Bent Weber*, Sunit Das, Amit Agarwal, Ioannis Paradisanos, Mikhail M Glazov, Oleg Dogadov, Francesco Gucci, Giulio Cerullo, Stefano Dal Conte, Shubhadeep Biswas, Jan Wilhelm, Igor Žutić, Konstantin S Denisov, Tong Zhou, Huiyuan Zheng, Wang Yao, Hongyi Yu, Ting Cao, Dacen Waters, Matthew Yankowitz, Guido Burkard, Artem Denisov, Thomas Ihn, Klaus Ensslin, Louis Gaudreau, Justin Boddison-Chouinard, Zlata Fedorova, Isabelle Staude, Kuan Eng Johnson Goh, Zhichao Zhou, Xiao Li",
-            "venue": "arXiv.2603.01427",
+            "venue": "arXiv:2603.01427",
             "paperUrl": "https://arxiv.org/abs/2603.01427",
             "badges": [],
             "links": [],
@@ -437,7 +442,7 @@
             "year": 2026,
             "title": "Altermagnets Enable Gate-Switchable Helical and Chiral Topological Transport with Spin-Valley-Momentum-Locked Dual Protection",
             "authors": "Xianzhang Chen, Jiayong Zhang, Bowen Hao, Jiahui Qian, Ziye Zhu, Igor Zutic, Zhenyu Zhang, Tong Zhou*",
-            "venue": "arXiv.2603.06487",
+            "venue": "arXiv:2603.06487",
             "paperUrl": "https://arxiv.org/abs/2603.06487",
             "badges": [],
             "links": [],
@@ -517,7 +522,7 @@
             "year": 2025,
             "title": "Towards Scalable Braiding: Topological Superconductivity Unlocked under Arbitrary Magnetic Field Directions in Curved Planar Josephson Junctions",
             "authors": "Richang Huang, Yongliang Hu, Xianzhang Chen, Peng Yu, Siwei Tan, Igor Zutic, Tong Zhou",
-            "venue": "arXiv.2504.20031",
+            "venue": "arXiv:2504.20031",
             "badges": [],
             "paperUrl": "https://arxiv.org/abs/2504.20031",
             "links": [],
@@ -569,8 +574,8 @@
             "venue": "Phys. Rev. Lett. 134, 106801",
             "badges": [
                   "Editors' Suggestion",
-                  " Featured in Physics",
-                  "P Collection 2025"
+                  "Featured in Physics",
+                  "PRL Collection 2025"
             ],
             "paperUrl": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.106801",
             "links": [],
@@ -720,13 +725,8 @@
             "authors": "Z Tu, T Zhou, T Ersevim, HS Arachchige, AT Hanbicki, AL Friedman, D Mandrus, M Ouyang, I Žutić, C Gong",
             "venue": "Applied Physics Letters 120 (4) (2022)",
             "badges": [],
-            "paperUrl": "articles/Tu2022SpinOrbitProximity.pdf",
-            "links": [
-                  {
-                        "label": "DOI",
-                        "href": "https://doi.org/10.1063/5.0080505"
-                  }
-            ],
+            "paperUrl": "https://doi.org/10.1063/5.0080505",
+            "links": [],
             "pdfUrl": "articles/Tu2022SpinOrbitProximity.pdf"
       },
       {
@@ -793,13 +793,8 @@
             "authors": "J Joshi, T Zhou, S Krylyuk, AV Davydov, I Žutić, PM Vora*",
             "venue": "ACS Nano 14, 8528–8538 (2020)",
             "badges": [],
-            "paperUrl": "articles/Joshi2020LocalizedExcitons.pdf",
-            "links": [
-                  {
-                        "label": "DOI",
-                        "href": "https://doi.org/10.1021/acsnano.0c02803"
-                  }
-            ],
+            "paperUrl": "https://doi.org/10.1021/acsnano.0c02803",
+            "links": [],
             "pdfUrl": "articles/Joshi2020LocalizedExcitons.pdf"
       },
       {
@@ -838,13 +833,8 @@
             "authors": "I Žutić, A Matos-Abiague, B Scharf, T Zhou, H Dery, K Belashchenko",
             "venue": "Solid-State Electronics 155, 93–98 (2019)",
             "badges": [],
-            "paperUrl": "articles/Zutic2019ProximitizedMaterials.pdf",
-            "links": [
-                  {
-                        "label": "DOI",
-                        "href": "https://doi.org/10.1016/j.sse.2019.03.015"
-                  }
-            ],
+            "paperUrl": "https://doi.org/10.1016/j.sse.2019.03.015",
+            "links": [],
             "pdfUrl": "articles/Zutic2019ProximitizedMaterials.pdf"
       },
       {
@@ -970,13 +960,8 @@
             "authors": "H Zhang, T Zhou, J Zhang, B Zhao, Y Yao, Z Yang*",
             "venue": "Phys. Rev. B 94, 235409 (2016)",
             "badges": [],
-            "paperUrl": "articles/Zhang2016StaneneQAH.pdf",
-            "links": [
-                  {
-                        "label": "DOI",
-                        "href": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.94.235409"
-                  }
-            ],
+            "paperUrl": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.94.235409",
+            "links": [],
             "pdfUrl": "articles/Zhang2016StaneneQAH.pdf"
       },
       {
@@ -985,13 +970,8 @@
             "authors": "J Zhang, B Zhao, T Zhou, Z Yang",
             "venue": "Chinese Physics B 25, 117308 (2016)",
             "badges": [],
-            "paperUrl": "articles/Zhang2016QAHReview.pdf",
-            "links": [
-                  {
-                        "label": "DOI",
-                        "href": "https://doi.org/10.1088/1674-1056/25/11/117308"
-                  }
-            ],
+            "paperUrl": "https://doi.org/10.1088/1674-1056/25/11/117308",
+            "links": [],
             "pdfUrl": "articles/Zhang2016QAHReview.pdf"
       },
       {
@@ -1010,13 +990,8 @@
             "authors": "H Zhang, J Zhang, B Zhao, T Zhou, Z Yang",
             "venue": "Applied Physics Letters 108, 082104 (2016)",
             "badges": [],
-            "paperUrl": "articles/Zhang2016DumbbellStanene.pdf",
-            "links": [
-                  {
-                        "label": "DOI",
-                        "href": "https://doi.org/10.1063/1.4942193"
-                  }
-            ],
+            "paperUrl": "https://doi.org/10.1063/1.4942193",
+            "links": [],
             "pdfUrl": "articles/Zhang2016DumbbellStanene.pdf"
       },
       {
@@ -1195,8 +1170,8 @@
   // 2) 其他成员：黑色中等字重（你把名单补全）
   const OTHER_NAMES = [
     "Xiang Ji", "X Ji", "X. Ji",
-    "Xianzhang Chen", "XZ Cheng", "X Cheng" , "X. Cheng",
-    "Chenghao Shen", "CH Shen", "C Shen" , "C. Cheng",
+    "Xianzhang Chen", "XZ Chen", "X. Z. Chen",
+    "Chenghao Shen", "CH Shen", "C Shen" , "C. Shen",
     "Richang Huang", "RC Huang", "R Huang" , "R. Huang",
      "Ziye Zhu", "ZY Zhu", "Z Zhu" , "Z. Zhu",
     "Zhou Cui", "Z Cui", "Z. Cui",
@@ -1246,8 +1221,8 @@
   let safeStr = escapeHTML(authorsString);
 
   const names = [
-    "Xianzhang Chen", "XZ Cheng", "X Cheng" , "X. Cheng",
-    "Chenghao Shen", "CH Shen", "C Shen" , "C. Cheng",
+    "Xianzhang Chen", "XZ Chen", "X. Z. Chen",
+    "Chenghao Shen", "CH Shen", "C Shen" , "C. Shen",
     "Richang Huang ", "RC Huang", "R Huang" , "R. Huang",
     "Ziye Zhu ", "ZY Zhu", "Z Zhu" , "Z. Zhu",
     "Zhou Cui ", "Z Cui", "Z. Cui",
@@ -1305,7 +1280,7 @@
               }).join("")}</div>`
             : "";
 
-          const titleHref = (p.pdfUrl || p.paperUrl || "").trim();
+          const titleHref = (p.pdfUrl || "").trim();
           const articleHref = (p.paperUrl || "").trim();
           const venueHTML = p.venue
             ? `<div class="pub-venue">${

@@ -6,7 +6,7 @@
   <title>Open Positions | Zhou Group</title>
 
   <link rel="stylesheet" href="css/style.css">
-   <link rel="icon" href="image/base/logo1.svg" type="image/png">
+   <link rel="icon" href="image/base/logo1.svg" type="image/svg+xml">
 
   <style>
     /* ===============================
@@ -45,8 +45,8 @@
     /* Two-column shell */
     main.open-page .open-shell{
       display: grid;
-      grid-template-columns: 1fr 260px; /* 右侧目录稍微加宽，更显从容 */
-      gap: 30px; /* 拉开正文与目录的间距 */
+      grid-template-columns: minmax(0, 1fr) 260px;
+      column-gap: 30px;
       align-items: start;
     }
 
@@ -55,6 +55,8 @@
     }
 
     main.open-page .open-aside{
+      grid-column: 2;
+      grid-row: 1 / 3;
       position: sticky;
       top: 30px; 
       align-self: start;
@@ -65,9 +67,12 @@
 
     @media (max-width: 980px){
       main.open-page .open-shell{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       main.open-page .open-aside{
+        grid-area: auto;
+        padding-right: 0;
+        margin-bottom: 18px;
         position: relative;
         top: auto;
         max-height: none;
@@ -308,8 +313,24 @@
 
     @media (max-width: 980px){
       main.open-page .toc{
+        padding: 12px 16px;
         background: rgba(255,255,255,0.9);
       }
+      main.open-page .toc-title { display: none; }
+      main.open-page .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main.open-page .toc li { margin: 0; }
+      main.open-page .toc a { display: flex; align-items: center; min-height: 42px; font-size: 14px; }
+      main.open-page .toc li:last-child a { font-weight: 700; color: var(--op-primary); }
+      main.open-page .hero { margin-bottom: 14px; }
+      main.open-page .hero:hover, main.open-page .card:hover { transform: none; }
+    }
+    @media (max-width: 600px){
+      main.open-page { --op-h1: 24px; --op-h2: 20px; }
+      main.open-page .lead { font-size: 16px; }
+      main.open-page .hero, main.open-page .card { padding: 20px 16px; }
+      main.open-page .toc { padding: 8px; }
+      main.open-page .toc a { justify-content: center; }
+      main.open-page .callout { padding: 14px; }
     }
 
     /* ===============================
@@ -374,7 +395,7 @@
     <div class="top-accent" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Primary">
       <a class="logo logo--left" href="index.html">
-        <img src="image/base/logo3a.svg" height="40" alt="EIT">
+        <img src="image/base/logo3a.svg" height="40" alt="Zhou Group">
       </a>
       <ul class="nav-list">
         <li class="nav-item"><a href="index.html">Home</a></li>
@@ -387,7 +408,7 @@
       </ul>
       <!-- <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button> -->
       <a class="logo logo--right" href="https://www.eitech.edu.cn/">
-        <img src="image/base/logo3.png" height="40" alt="Zhou Lab">
+        <img src="image/base/logo3.png" height="40" alt="Eastern Institute of Technology, Ningbo">
       </a>
     </nav>
   </header>
@@ -395,14 +416,27 @@
   <main class="open-page">
     <div class="open-shell">
       
-      <div class="open-main">
-        
         <section class="hero" aria-label="Open positions overview">
           <p class="kicker">Join Us</p>
           <h1>东方理工周通课题组招聘博士生/博士后（凝聚态物理与量子计算）</h1>
           <p class="lead">周通课题组长期招聘博士研究生（授予上海交通大学/中国科学技术大学/浙江大学/香港理工大学博士学位）、博士后、研究助理教授、科研助理，提供高质量的科研条件、极具竞争力的薪资待遇以及丰富的国际学术交流机会。</p>
         </section>
 
+      <aside class="open-aside" aria-label="Page contents">
+        <nav class="toc" aria-label="目录">
+          <p class="toc-title">Page Contents</p>
+          <ol>
+            <li><a href="#sec1">一、课题组介绍</a></li>
+            <li><a href="#sec2">二、博士生招生</a></li>
+            <li><a href="#sec3">三、博士后招聘</a></li>
+            <li><a href="#sec4">四、科研助理招聘</a></li>
+            <li><a href="#sec5">五、研究助理教授</a></li>
+            <li><a href="#sec6">六、应聘方式</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="open-main">
         <section class="card" id="sec1" aria-label="Group introduction">
           <div class="card-header">
             <h2>一、课题组介绍</h2>
@@ -514,20 +548,6 @@
 
       </div>
 
-      <aside class="open-aside" aria-label="Page contents">
-        <nav class="toc" aria-label="目录">
-          <p class="toc-title">Page Contents</p>
-          <ol>
-            <li><a href="#sec1">一、课题组介绍</a></li>
-            <li><a href="#sec2">二、博士生招生</a></li>
-            <li><a href="#sec3">三、博士后招聘</a></li>
-            <li><a href="#sec4">四、科研助理招聘</a></li>
-            <li><a href="#sec5">五、研究助理教授</a></li>
-            <li><a href="#sec6">六、应聘方式</a></li>
-          </ol>
-        </nav>
-      </aside>
-
     </div>
   </main>
 
@@ -536,13 +556,13 @@
       <div class="bottomsite">
         <div class="bottoms1"><a href="index.html">Home</a><br><a href="news.html">News</a><br><a href="research.html">Research</a></div>
         <div class="bottoms2"><a href="publications.html">Publications</a><br><a href="people.html">People</a><br><a href="photos.html">Photos</a><br></div>
-        <div class="bottoms3"><a href="openings.html">Openings</a><br><a href="contact-us.html">Contact Us</a></div>
+        <div class="bottoms3"><a href="openings.html">Openings</a><br><a href="mailto:tzhou@eitech.edu.cn">Contact Us</a></div>
       </div>
 
       <div class="shengming">
         <div class="shengming1">Zhou &nbsp;&nbsp;&nbsp;Group</div>
         <div class="shengming2">
-          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, NingBo;
+          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, Ningbo;
           <br>
           E-mail: tzhou@eitech.edu.cn
         </div>

@@ -6,7 +6,7 @@
   <title>Photos | Zhou Group</title>
 
   <link rel="stylesheet" href="css/style.css" />
-   <link rel="icon" href="image/base/logo1.svg" type="image/png">
+   <link rel="icon" href="image/base/logo1.svg" type="image/svg+xml">
 
   <style>
     /* =========================
@@ -18,9 +18,6 @@
       margin: 0 auto;
       padding: 28px 0 64px;
 
-      --surface: var(--surface);
-      --text: var(--text);
-      --muted: var(--muted);
       --border: rgba(0,0,0,0.08);
       --shadow: 0px 10px 30px rgba(0,0,0,0.04); /* 【升级】更高级柔和的阴影 */
 
@@ -260,9 +257,18 @@
       main.photos-page .grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
     @media (max-width: 900px){
-      main.photos-page .layout{ grid-template-columns: 1fr; }
-      main.photos-page .toolbar{ position: relative; top: 0; margin-bottom: 20px; }
-      main.photos-page .grid{ grid-template-columns: 1fr; }
+      main.photos-page .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      main.photos-page .toolbar { position: static; grid-row: 1; padding: 6px; }
+      main.photos-page .toolbar h3, main.photos-page .tool:last-child { display: none; }
+      main.photos-page .tool { flex-direction: row; gap: 0; }
+      main.photos-page .toolbar a { flex: 1 0 auto; padding: 12px 3px; text-align: center; }
+      main.photos-page .toolbar a:hover { transform: none; }
+      main.photos-page .section-head { flex-wrap: wrap; }
+      main.photos-page .sec-note { white-space: normal; }
+      .lightbox-close { top: 12px; right: 16px; z-index: 1; }
+    }
+    @media (max-width: 600px){
+      main.photos-page .grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -272,7 +278,7 @@
     <div class="top-accent" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Primary">
       <a class="logo logo--left" href="index.html">
-        <img src="image/base/logo3a.svg" height="40" alt="EIT">
+        <img src="image/base/logo3a.svg" height="40" alt="Zhou Group">
       </a>
       <ul class="nav-list">
         <li class="nav-item"><a href="index.html">Home</a></li>
@@ -284,7 +290,7 @@
         <li class="nav-item"><a href="openings.html">Openings</a></li>
       </ul>
       <a class="logo logo--right" href="https://www.eitech.edu.cn/">
-        <img src="image/base/logo3.png" height="45" alt="Zhou Lab">
+        <img src="image/base/logo3.png" height="45" alt="Eastern Institute of Technology, Ningbo">
       </a>
     </nav>
   </header>
@@ -366,7 +372,6 @@
                 <img src="image/photos/academic/old1.jpg" alt="academic photo" loading="lazy">
               </div>
               <p class="cap"></p>
-            </article>
             </article>
             <article class="photo" data-cat="academic">
               <div class="media">
@@ -481,14 +486,14 @@
         </div>
         <div class="bottoms3">
           <a href="openings.html">Openings</a><br>
-          <a href="contact-us.html">Contact Us</a>
+          <a href="mailto:tzhou@eitech.edu.cn">Contact Us</a>
         </div>
       </div>
 
       <div class="shengming">
         <div class="shengming1">Zhou &nbsp;&nbsp;&nbsp;Group</div>
         <div class="shengming2">
-          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, NingBo;<br>
+          Address: Room 306, Mathematics and Physics Building, Eastern Institute of Technology, Ningbo;<br>
           E-mail: tzhou@eitech.edu.cn
         </div>
         <div class="shengming3">©Zhou Group. All Rights Reserved</div>
@@ -498,7 +503,7 @@
 
   <div id="lightbox">
     <span class="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="Enlarged photo">
+    <img id="lightbox-img" alt="Enlarged photo">
   </div>
 
   <script>
@@ -525,7 +530,9 @@
       if (e.target !== lbImg) {
         lightbox.classList.remove('is-active');
         // 动画结束后清空图片，防止下次闪烁
-        setTimeout(() => lbImg.src = '', 300);
+        setTimeout(() => {
+          if (!lightbox.classList.contains('is-active')) lbImg.removeAttribute('src');
+        }, 300);
       }
     });
 
@@ -574,6 +581,9 @@
             card.classList.add('is-hidden');
           }
         });
+        document.querySelectorAll('.photos-page .section').forEach(section => {
+          section.hidden = !section.querySelector('.photo:not(.is-hidden)');
+        });
         // 更新计数器
         countEl.textContent = shown.toString();
       }, 300); // 这个时间必须和 CSS 中 opacity/transform 的过渡时间一致
@@ -585,8 +595,8 @@
       applyFilter(a.getAttribute('data-filter-link'));
     }));
 
-    // 初始化显示所有
-    applyFilter('all');
+    setActive('all');
+    countEl.textContent = cards.length.toString();
   </script>
 </body>
 </html>
